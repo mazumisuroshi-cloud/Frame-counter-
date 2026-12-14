@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
+#include <Geode/modify/GJBaseGameLayer.hpp>
 
 using namespace geode::prelude;
 
@@ -60,5 +61,17 @@ class $modify(FrameCounter, PlayLayer) {
 
             m_fields->label->setString(text.c_str());
         }
+    }
+};
+class $modify(InputRecorder, GJBaseGameLayer) {
+    void handleButton(bool down, int button, bool isPlayer1) {
+        log::debug(
+            "Input: {} | Button: {} | Player 1: {}",
+            down,
+            button,
+            isPlayer1
+        );
+
+        GJBaseGameLayer::handleButton(down, button, isPlayer1);
     }
 };
