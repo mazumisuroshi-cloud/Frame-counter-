@@ -14,6 +14,7 @@ struct MacroInput {
 static std::vector<MacroInput> g_inputs;
 static bool g_isRecording = false;
 static int g_currentFrame = 0;
+static int g_frameStep = 1;
 
 class $modify(FrameCounter, PlayLayer) {
     struct Fields {
@@ -22,8 +23,14 @@ class $modify(FrameCounter, PlayLayer) {
         int fpsFrames = 0;
         int fps = 0;
         Ref<CCLabelBMFont> label;
-
     };
+void onFrameStep(CCObject* sender) {
+    auto button = static_cast<CCMenuItemSpriteExtra*>(sender);
+
+    g_frameStep = button->getTag();
+
+    log::info("Frame step set to: {}", g_frameStep);
+}
 void onRecordToggle(CCObject* sender) {
     g_isRecording = !g_isRecording;
 
