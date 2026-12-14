@@ -1,8 +1,19 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
+#include <vector>
 
 using namespace geode::prelude;
+struct MacroInput {
+    int frame;
+    int button;
+    bool player1;
+    bool pressed;
+};
+
+static std::vector<MacroInput> g_inputs;
+static bool g_isRecording = false;
+static int g_currentFrame = 0;
 
 class $modify(FrameCounter, PlayLayer) {
     struct Fields {
@@ -11,7 +22,9 @@ class $modify(FrameCounter, PlayLayer) {
         int fpsFrames = 0;
         int fps = 0;
         Ref<CCLabelBMFont> label;
+
     };
+
 
     bool init(GJGameLevel* level, bool dontCreateObjects) {
         if (!PlayLayer::init(level, dontCreateObjects))
@@ -43,6 +56,7 @@ class $modify(FrameCounter, PlayLayer) {
         PlayLayer::update(dt);
 
         m_fields->frame++;
+        g_currentFrame = m_fields->frame;
         m_fields->fpsFrames++;
         m_fields->elapsed += dt;
 
@@ -65,12 +79,14 @@ class $modify(FrameCounter, PlayLayer) {
 };
 class $modify(InputRecorder, GJBaseGameLayer) {
     void handleButton(bool down, int button, bool isPlayer1) {
-        log::debug(
-            "Input: {} | Button: {} | Player 1: {}",
-            down,
-            button,
-            isPlayer1
-        );
+        if (g_isRecording) {
+    g_inputs.push_back({
+        g_currentFrame,
+        button,
+        isPlayer1,
+        down
+    });
+}
 
         GJBaseGameLayer::handleButton(down, button, isPlayer1);
     }
