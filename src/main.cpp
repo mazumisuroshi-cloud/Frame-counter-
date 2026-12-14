@@ -1,26 +1,7 @@
-
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
-#include <Geode/modify/GJBaseGameLayer.hpp>
-#include <vector>
-#include <string>
-#include <fstream>
 
 using namespace geode::prelude;
-
-struct MacroInput {
-    int frame;
-    int button;
-    bool player1;
-    bool pressed;
-};
-
-struct MacroInput {
-    int frame;
-    int button;
-    bool player1;
-    bool pressed;
-};
 
 class $modify(FrameCounter, PlayLayer) {
     struct Fields {
@@ -28,11 +9,7 @@ class $modify(FrameCounter, PlayLayer) {
         float elapsed = 0.f;
         int fpsFrames = 0;
         int fps = 0;
-
         Ref<CCLabelBMFont> label;
-
-        std::vector<MacroInput> inputs;
-        bool isRecording = false;
     };
 
     bool init(GJGameLevel* level, bool dontCreateObjects) {
@@ -83,28 +60,5 @@ class $modify(FrameCounter, PlayLayer) {
 
             m_fields->label->setString(text.c_str());
         }
-    }
-};
-class $modify(InputRecorder, GJBaseGameLayer) {
-    void handleButton(bool down, int button, bool isPlayer1) {
-        auto playLayer = PlayLayer::get();
-
-        if (playLayer == this) {
-            auto fields =
-                static_cast<FrameCounter*>(playLayer)->m_fields;
-
-            if (fields->isRecording) {
-                fields->inputs.push_back({
-                    fields->frame,
-                    button,
-                    isPlayer1,
-                    down
-                });
-            }
-        }
-
-        GJBaseGameLayer::handleButton(
-            down, button, isPlayer1
-        );
     }
 };
