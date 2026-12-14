@@ -65,6 +65,7 @@ void onRecordToggle(CCObject* sender) {
             m_fields->label = label;
         }
 auto menu = CCMenu::create();
+       menu->setTouchEnabled(true);
 
 auto button = CCMenuItemSpriteExtra::create(
     ButtonSprite::create("REC"),
@@ -74,6 +75,7 @@ auto button = CCMenuItemSpriteExtra::create(
 
 menu->addChild(button);
         button->setID("macro-record-button");
+            menu->setZOrder(1001);
 menu->setPosition({
     60.f,
     CCDirector::get()->getWinSize().height - 55.f
