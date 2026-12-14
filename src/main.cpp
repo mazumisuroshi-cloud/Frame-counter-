@@ -23,7 +23,16 @@ class $modify(FrameCounter, PlayLayer) {
         int fpsFrames = 0;
         int fps = 0;
         Ref<CCLabelBMFont> label;
+        Ref<CCMenu> panel;
+
     };
+void onPanelToggle(CCObject*) {
+    if (m_fields->panel) {
+        m_fields->panel->setVisible(
+            !m_fields->panel->isVisible()
+        );
+    }
+}
 void onFrameStep(CCObject* sender) {
     auto button = static_cast<CCMenuItemSpriteExtra*>(sender);
 
@@ -48,10 +57,11 @@ void onRecordToggle(CCObject* sender) {
     }
 }
 
-
-    bool init(GJGameLevel* level, bool dontCreateObjects) {
+bool init(GJGameLevel* level, bool dontCreateObjects) {
         if (!PlayLayer::init(level, dontCreateObjects))
+            
             return false;
+    
 
         m_fields->frame = 0;
 
@@ -72,22 +82,44 @@ void onRecordToggle(CCObject* sender) {
             m_fields->label = label;
         }
 auto menu = CCMenu::create();
-       menu->setTouchEnabled(true);
-
+menu->setTouchEnabled(true);
+menu->setID("macro-floating-menu");
+        
 auto button = CCMenuItemSpriteExtra::create(
-    ButtonSprite::create("REC"),
+    ButtonSprite::create("MENU"),
     this,
-    menu_selector(FrameCounter::onRecordToggle)
+    menu_selector(FrameCounter::onPanelToggle)
 );
 
 menu->addChild(button);
-        button->setID("macro-record-button");
+        button->setID("macro-floating-button");
             menu->setZOrder(1001);
 menu->setPosition({
     60.f,
     CCDirector::get()->getWinSize().height - 55.f
 });
 
+    auto panel = CCMenu::create();
+panel->setTouchEnabled(true);
+
+auto recordButton = CCMenuItemSpriteExtra::create(
+    ButtonSprite::create("REC"),
+    this,
+    menu_selector(FrameCounter::onRecordToggle)
+);
+
+recordButton->setPosition({0.f, 0.f});
+panel->addChild(recordButton);
+
+panel->setPosition({
+    CCDirector::get()->getWinSize().width / 2,
+    CCDirector::get()->getWinSize().height / 2
+});
+
+this->addChild(panel, 1002);
+panel->setVisible(false);
+
+m_fields->panel = panel;
 this->addChild(menu);
         return true;
     }
