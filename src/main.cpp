@@ -26,7 +26,7 @@ class $modify(FrameCounter, PlayLayer) {
 
         if (label) {
             label->setAnchorPoint({0.f, 1.f});
-            label->setScale(0.5f);
+            label->setScale(0.8f);
             label->setPosition({
                 8.f,
                 CCDirector::get()->getWinSize().height - 12.f
