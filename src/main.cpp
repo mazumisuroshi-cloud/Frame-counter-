@@ -24,15 +24,19 @@ class $modify(FrameCounter, PlayLayer) {
         Ref<CCLabelBMFont> label;
 
     };
-void onRecordToggle(CCObject*) {
+void onRecordToggle(CCObject* sender) {
     g_isRecording = !g_isRecording;
+
+    auto button = static_cast<CCMenuItemSpriteExtra*>(sender);
 
     if (g_isRecording) {
         g_inputs.clear();
         g_currentFrame = 0;
+        button->setNormalImage(ButtonSprite::create("STOP"));
         log::info("Macro recording started!");
     }
     else {
+        button->setNormalImage(ButtonSprite::create("REC"));
         log::info("Macro recording stopped!");
     }
 }
