@@ -24,6 +24,18 @@ class $modify(FrameCounter, PlayLayer) {
         Ref<CCLabelBMFont> label;
 
     };
+void onRecordToggle(CCObject*) {
+    g_isRecording = !g_isRecording;
+
+    if (g_isRecording) {
+        g_inputs.clear();
+        g_currentFrame = 0;
+        log::info("Macro recording started!");
+    }
+    else {
+        log::info("Macro recording stopped!");
+    }
+}
 
 
     bool init(GJGameLevel* level, bool dontCreateObjects) {
@@ -48,7 +60,22 @@ class $modify(FrameCounter, PlayLayer) {
             this->addChild(label, 1000);
             m_fields->label = label;
         }
+auto menu = CCMenu::create();
 
+auto button = CCMenuItemSpriteExtra::create(
+    ButtonSprite::create("REC"),
+    this,
+    menu_selector(FrameCounter::onRecordToggle)
+);
+
+menu->addChild(button);
+        button->setID("macro-record-button");
+menu->setPosition({
+    60.f,
+    CCDirector::get()->getWinSize().height - 55.f
+});
+
+this->addChild(menu);
         return true;
     }
 
